@@ -1,0 +1,1 @@
+<a href="{{ route('package.create') }}">Buat paket</a>

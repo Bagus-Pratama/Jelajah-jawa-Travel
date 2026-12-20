@@ -7,6 +7,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 class DestinationController extends Controller
 {
+    public function index() {
+        $destination = Destination::all();
+        return view('admin.destination.index', compact('destination'));
+    }
     public function create() {
         return view('admin.destination.create');
     }
@@ -26,7 +30,7 @@ class DestinationController extends Controller
 
         Destination::create($validated);
 
-        return redirect()->route('home.admin');
+        return redirect()->route('destination.index');
     }
 
     public function edit($id) {   
@@ -54,17 +58,22 @@ class DestinationController extends Controller
 
         $destination->update($validated);
 
-        return redirect()->route('home.admin');
+        return redirect()->route('destination.index');
     }
 
     public function destroy($id) {
         $destination = Destination::findOrFail($id);
+
+        if($destination->packages()->exists()) {
+            return back()->with('error', 'Destinasi masih  digunakan oleh paket');  
+        }
+
         if ($destination->image) {
             Storage::disk('public')->delete($destination->image);
         }
 
         $destination->delete();
 
-        return redirect()->route('home.admin');
+        return redirect()->route('destination.index');
     }
 }

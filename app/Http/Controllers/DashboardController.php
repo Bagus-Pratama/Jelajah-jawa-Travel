@@ -17,7 +17,6 @@ class DashboardController extends Controller
     }
 
     public function homeAdmin() {
-        $destination = Destination::all();
-        return view('admin.home', compact('destination'));
+        return view('admin.home');
     }
 }
