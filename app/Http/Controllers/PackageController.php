@@ -51,13 +51,6 @@ class PackageController extends Controller
         return redirect()->route('package.index');
     }
 
-    public function show(Package $package)
-    {
-        $package->load('destination');
-
-        return view('admin.package.show', compact('package'));
-    }
-
     public function edit(Package $package)
     {
         $destinations = Destination::orderBy('name')->get();

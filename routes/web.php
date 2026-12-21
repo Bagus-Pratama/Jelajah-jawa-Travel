@@ -27,5 +27,5 @@ Route::middleware('auth')->group(function() {
     Route::delete   ('/home/admin/destination/delete/{id}', [DestinationController::class, 'destroy'])->name('destination.destroy');
 
     #Packages
-    Route::resource('package', PackageController::class);
+    Route::resource('package', PackageController::class)->except(['show']);
 });
